@@ -1,0 +1,19 @@
+version: '3.7'
+
+services:
+  postgres:
+    image: bitnami/postgresql:latest
+    ports:
+      - '5435:5432'
+    environment:
+      POSTGRESQL_USERNAME: teste
+      POSTGRESQL_PASSWORD: 12345
+      POSTGRESQL_DATABASE: pools
+#    env_file:
+#      - .env
+    volumes:
+      - polls_pg_data:/bitnami/postgresql
+
+
+volumes:
+  polls_pg_data:
